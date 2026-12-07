@@ -3,6 +3,10 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
+// Push alerts: put your Firebase project's google-services.json (for
+// com.useletterbox.demo) in this folder. Without it the app works, alerts off.
+if (file("google-services.json").exists()) apply(plugin = "com.google.gms.google-services")
+
 android {
     namespace = "com.useletterbox.demo"
     compileSdk = 36
@@ -35,4 +39,6 @@ dependencies {
     implementation(libs.androidx.activity.compose)
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.material3)
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.messaging)
 }

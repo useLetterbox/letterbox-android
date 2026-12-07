@@ -5,3 +5,5 @@ local.properties
 *.iml
 .kotlin/
 captures/
+# Your own Firebase project's file (example/build.gradle.kts).
+example/google-services.json

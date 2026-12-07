@@ -21,7 +21,7 @@ dependencyResolutionManagement {
 }
 
 // app/build.gradle.kts
-dependencies { implementation("com.useletterbox:letterbox:1.0.0") }
+dependencies { implementation("com.useletterbox:letterbox:1.1.0") }
 ```
 
 ## Show the chat
@@ -33,6 +33,8 @@ Letterbox.configure(this, appKey = "YOUR_APP_KEY")
 // Your Help button
 Letterbox.show(context)
 ```
+
+Use any button you like, anywhere in your app: a row in Settings, a toolbar icon, a menu item, with your own text and look. Letterbox draws no button of its own. `show()` opens straight into the person's latest chat with its full history, or a new chat with your greeting if they haven't written before. Their earlier chats are a tap away at the top of the chat.
 
 Your app key is in Settings > Live chat > Mobile app. To put the chat in your own screen instead of its own activity, use the `LetterboxChat(onClose = …)` composable.
 

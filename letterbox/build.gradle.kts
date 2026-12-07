@@ -5,7 +5,7 @@ plugins {
 }
 
 // The SDK's version: sent with the SDK's requests and published to Maven.
-val sdkVersion = "1.0.0"
+val sdkVersion = "1.1.0"
 
 android {
     namespace = "com.useletterbox"
@@ -67,7 +67,7 @@ dependencies {
 // https://www.useletterbox.com/maven (the site's public/maven folder). To
 // release, from the Letterbox repo:
 //
-//   ./gradlew :letterbox:publish -PletterboxMavenRepo=<the site's public/maven>
+//   cd sdk/android && ./gradlew :letterbox:publish -PletterboxMavenRepo=$PWD/../../public/maven
 //
 // then commit public/maven. Published versions are never changed or removed:
 // apps already depend on them.

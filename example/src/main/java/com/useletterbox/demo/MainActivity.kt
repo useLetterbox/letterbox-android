@@ -154,6 +154,26 @@ class MainActivity : ComponentActivity() {
                     }
                 }
 
+                // Or a row in the app's own Settings: the button can look like anything.
+                Section("Legal & support") {
+                    Row(
+                        Modifier.fillMaxWidth().clickable { Letterbox.show(this@MainActivity) }.padding(horizontal = 20.dp, vertical = 14.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Image(painterResource(R.drawable.demo_logo), null, Modifier.size(36.dp).clip(RoundedCornerShape(10.dp)))
+                        Spacer(Modifier.size(16.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text("Chat with support", style = MaterialTheme.typography.bodyLarge)
+                            Text(
+                                "Message the Acme team in the app",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        if (unread > 0) Badge { Text("$unread") }
+                    }
+                }
+
                 Section("Look") {
                     Row(
                         Modifier.fillMaxWidth().clickable {
