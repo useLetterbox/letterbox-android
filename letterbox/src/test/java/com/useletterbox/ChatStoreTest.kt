@@ -184,4 +184,35 @@ class ChatStoreTest {
         assertEquals("Seen", store.s("seen"))
         assertEquals("unknownKey", store.s("unknownKey"))
     }
+
+    @Test
+    fun opensAtTheHomeScreenOrTheChatAskedFor() = runTest {
+        val store = store()
+        store.push(Route.NewChat)
+        store.chatOpened()
+        assertEquals(emptyList<Route>(), store.state.value.path)
+        store.requestConversation("c1")
+        store.chatOpened()
+        assertEquals(listOf<Route>(Route.Conversation("c1")), store.state.value.path)
+    }
+
+    @Test
+    fun aNewChatBecomesThatChatOnceItStarts() = runTest {
+        val store = store()
+        store.push(Route.NewChat)
+        store.started("c9")
+        assertEquals(listOf<Route>(Route.Conversation("c9")), store.state.value.path)
+    }
+
+    @Test
+    fun pickingAChatAlreadyOpenGoesBackToIt() = runTest {
+        val store = store()
+        store.pick("c1")
+        store.push(Route.Chats)
+        store.pick("c1")
+        assertEquals(listOf<Route>(Route.Conversation("c1")), store.state.value.path)
+        store.push(Route.Chats)
+        store.pick("c2")
+        assertEquals(listOf(Route.Conversation("c1"), Route.Chats, Route.Conversation("c2")), store.state.value.path)
+    }
 }

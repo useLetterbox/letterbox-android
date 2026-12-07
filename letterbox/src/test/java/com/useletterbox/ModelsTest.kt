@@ -66,4 +66,12 @@ class ModelsTest {
         assertFalse(OfficeHours(enabled = true, timezone = "UTC", days = days).isOpen())
         assertTrue(OfficeHours(enabled = false, timezone = "UTC", days = days).isOpen())
     }
+
+    @Test
+    fun aReviewCardOpensOnlyTheStoresPages() {
+        val play = ReviewRequest.from(JSONObject("""{"platform":"android","url":"https://play.google.com/store/apps/details?id=com.acme.app"}"""))
+        assertEquals("android", play?.platform)
+        assertEquals(null, ReviewRequest.from(JSONObject("""{"platform":"android","url":"https://evil.example/store"}""")))
+        assertEquals(null, ReviewRequest.from(JSONObject("""{"platform":"android","url":"http://play.google.com/store/apps/details?id=x"}""")))
+    }
 }
