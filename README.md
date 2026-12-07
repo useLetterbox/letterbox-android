@@ -36,7 +36,7 @@ Letterbox.show(context)
 
 Use any button you like, anywhere in your app: a row in Settings, a toolbar icon, a menu item, with your own text and look. Letterbox draws no button of its own. `show()` opens straight into the person's latest chat with its full history, or a new chat with your greeting if they haven't written before. Their earlier chats are a tap away at the top of the chat.
 
-Your app key is in Settings > Live chat > Mobile app. To put the chat in your own screen instead of its own activity, use the `LetterboxChat(onClose = …)` composable.
+Your app key is in Settings > In-app chat. To put the chat in your own screen instead of its own activity, use the `LetterboxChat(onClose = …)` composable.
 
 ## Your signed-in users
 
@@ -66,11 +66,11 @@ Letterbox.configure(this, appKey = "YOUR_APP_KEY", options = Letterbox.Options(
 ))
 ```
 
-Anything you leave out follows Settings > Live chat > Mobile app. Change it any time with `Letterbox.theme = …`.
+Anything you leave out follows Settings > In-app chat. Change it any time with `Letterbox.theme = …`.
 
 ## Notifications
 
-Upload your Firebase service account key in Settings > Live chat > Mobile app, then:
+Upload your Firebase service account key in Settings > In-app chat, then:
 
 ```kotlin
 class PushService : FirebaseMessagingService() {
