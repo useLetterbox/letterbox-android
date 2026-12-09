@@ -5,7 +5,7 @@ plugins {
 }
 
 // The SDK's version: sent with the SDK's requests and published to Maven.
-val sdkVersion = "1.2.0"
+val sdkVersion = "1.2.1"
 
 android {
     namespace = "com.useletterbox"
